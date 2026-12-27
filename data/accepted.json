@@ -3,5 +3,15 @@
   "path": ".github/workflows/gate.yml",
   "primitive": "git-sha1",
   "why": "GitHub can pin an Action only by its commit id: git's hash, hardened against collisions, the strongest pin GitHub offers. The pin is one exact commit of the gate, never a moving tag. Move to a content-hash pin when GitHub supports one."
+ },
+ {
+  "path": "index.html",
+  "primitive": "sha1",
+  "why": "This product tests SHA-1 code that other people wrote, so it names SHA-1 and asks the platform for its answers to compare. Nothing here relies on SHA-1: every file and report is identified by SHA-256."
+ },
+ {
+  "path": "test/judge.test.mjs",
+  "primitive": "sha1",
+  "why": "This product tests SHA-1 code that other people wrote, so it names SHA-1 and asks the platform for its answers to compare. Nothing here relies on SHA-1: every file and report is identified by SHA-256."
  }
 ]
