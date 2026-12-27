@@ -1,0 +1,13 @@
+{
+ "v": "hash-proof-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/claims.mjs": "9a9c6899af328afe37faabcb52e89b9898429dbfeafb823d14939b14cb049cd4",
+  "src/controls.mjs": "8a67d85ab7b0414212ea65a8cf0a544b874a6f9f1760490a7c8bc48f79ded0ef",
+  "src/judge.mjs": "2de36a2531714c1a99dab8598eb547b9d1f4196ae77ae2a2fcd47ba0b8bbd503",
+  "src/probe.mjs": "177682c30fc938429323fbb3aebe8f11d6b90e03c4ba763638388d24f6acafaa",
+  "src/run.mjs": "78551384ff91d68df0326d20e31fcae37badd335f1f4064fb24bfcf148416faa",
+  "src/slice.mjs": "ef0b8e6ab141ab5ff04c5ade70b856fe74dd3aa95a70f51a52139f240ad2031f",
+  "CLAIMS.md": "cf1be8e441bf144f7627ad28605df97cb0d7008c45c2f35e8caa537dbef31ea4"
+ }
+}

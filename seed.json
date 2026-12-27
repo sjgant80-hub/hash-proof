@@ -1,0 +1,104 @@
+{
+  "genome": "1",
+  "name": "hash-proof",
+  "kind": "repo",
+  "purpose": "Find out whether the hash code in your JavaScript is right at every length: it finds each hand-written SHA, runs it alone, compares it with the platform and names the cause of what is wrong.",
+  "lane": {
+    "id": "hash-proof-claims",
+    "accepts": "a recorded run: the files planned, a verdict for each, and the controls",
+    "refuses": "anything that is not a run"
+  },
+  "interface": {
+    "in": "{\"planned\":1,\"files\":[{\"copies\":1,\"status\":\"right\"}],\"broken\":[{\"id\":\"a\",\"caught\":true}],\"sound\":[{\"id\":\"b\",\"cleared\":true}]}",
+    "out": "verified when every claim passes on the run; unverified when any fails; refused when what is given is not a run"
+  },
+  "judge": {
+    "what": "a run is verified only when every pre-registered claim passes on it",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "planned": 1,
+        "files": [
+          {
+            "copies": 1,
+            "status": "right"
+          }
+        ],
+        "broken": [
+          {
+            "id": "a",
+            "caught": true
+          }
+        ],
+        "sound": [
+          {
+            "id": "b",
+            "cleared": true
+          }
+        ]
+      },
+      "bad": {
+        "planned": 1,
+        "files": [
+          {
+            "copies": 1,
+            "status": "wrong"
+          }
+        ],
+        "broken": [
+          {
+            "id": "a",
+            "caught": true
+          }
+        ],
+        "sound": [
+          {
+            "id": "b",
+            "cleared": true
+          }
+        ]
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "planned": 1,
+      "files": [
+        {
+          "copies": 1,
+          "status": "right"
+        }
+      ],
+      "broken": [
+        {
+          "id": "a",
+          "caught": true
+        }
+      ],
+      "sound": [
+        {
+          "id": "b",
+          "cleared": true
+        }
+      ]
+    },
+    "outOfLane": {
+      "topping": "cheese"
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/hash-proof",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-12-27",
+    "grownFrom": "sjgant80-hub/house-standard"
+  }
+}

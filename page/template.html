@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hash Proof</title>
+<meta name="description" content="Drop in any JavaScript. Hash Proof finds the hand-written SHA in it, runs it alone on 589 inputs, and names every length where it is wrong. Nothing leaves your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+#tool textarea{width:100%;min-height:130px;background:#02070c;color:inherit;border:1px solid rgba(127,227,255,.28);border-radius:12px;padding:12px;font:13px/1.5 'JetBrains Mono',monospace;resize:vertical}
+#tool .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}#tool.over textarea{border-color:#7fe3ff}
+#tool h3{margin-top:0}#files{max-width:100%}.res{margin-top:16px;text-align:left}.res .srow{display:block}.res .nm span{display:block}
+.flow{width:100%;height:auto;max-width:900px}.flow text{fill:currentColor;font:13px 'Hanken Grotesk',sans-serif}.flow rect{fill:rgba(127,227,255,.07);stroke:rgba(127,227,255,.45)}.flow path{stroke:#7fe3ff;fill:none;stroke-width:1.5}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}table.cmp td,table.cmp th{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Hash Proof</p>
+    <h1>Is your hash <em>right?</em></h1>
+    <p class="sub">Drop in any JavaScript. Hash Proof finds the hand-written SHA in it, runs it alone on 589 inputs, and names every length where it is wrong. Nothing leaves your browser.</p>
+    <div class="glass" id="tool" style="text-align:left"><h3>Check your code</h3>
+      <label for="code">Paste JavaScript or a whole web page, or drop files here</label>
+      <textarea id="code" spellcheck="false" placeholder="function sha256(message) { … }"></textarea>
+      <div class="row"><button id="check" class="btn primary" type="button">Check it</button><input id="files" type="file" multiple accept=".js,.mjs,.cjs,.html,.htm" aria-label="Choose files to check"></div>
+      <div class="row"><button id="broken" class="btn ghost" type="button">Load one with a real bug</button><button id="save" class="btn ghost" type="button">Save the report</button></div>
+      <p class="out" id="out" aria-live="polite">Nothing checked yet.</p>
+      <div class="res stack" id="results"></div>
+    </div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps, <b>one minute.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">1</div><div class="nm"><b>Give it your code</b><span>Paste it, choose files, or drop them on the box. A whole web page works too.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>Read the verdict</b><span>Right, wrong with the cause, or not reached. It never calls a hash right that it could not run.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>Save the report, fix, check again</b><span>The report names each file by its own hash. Need a sound one? <a href="vendor/light/sha256.mjs" download>Take ours</a>, checked the same way.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">We ran it on ourselves first</p>
+    <h2 class="claim reveal">One sealed run over <b>our own code.</b></h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Cut it out. Run it alone. <b>Compare.</b></h2>
+    <svg class="flow reveal" viewBox="0 0 900 190" role="img" aria-label="Your file goes to the slicer, then a sealed-off worker, then the judge, which compares it with the browser's own hash and gives a verdict.">
+      <g><rect x="5" y="20" width="150" height="70" rx="10"/><text x="20" y="50">Your file</text><text x="20" y="70">found: 1 SHA table</text></g>
+      <g><rect x="190" y="20" width="160" height="70" rx="10"/><text x="205" y="50">Slicer</text><text x="205" y="70">keeps what it needs</text></g>
+      <g><rect x="385" y="20" width="160" height="70" rx="10"/><text x="400" y="50">Worker, on its own</text><text x="400" y="70">589 inputs, 20 s limit</text></g>
+      <g><rect x="580" y="20" width="130" height="70" rx="10"/><text x="595" y="50">Judge</text><text x="595" y="70">same or not?</text></g>
+      <g><rect x="745" y="20" width="150" height="70" rx="10"/><text x="760" y="50">Verdict</text><text x="760" y="70">wrong at 55, 119…</text></g>
+      <g><rect x="545" y="125" width="200" height="50" rx="10"/><text x="560" y="155">Your browser's own SHA</text></g>
+      <path d="M155 55h33M350 55h33M545 55h33M710 55h33M645 125v-33"/>
+    </svg>
+    <p class="sub2 reveal">The trace is a real one. A hash in one of our own projects was wrong whenever the length left 55 after dividing by 64. It passed its own tests, because no test used those lengths.</p>
+  </div>
+</section>
+
+<section class="pad alt" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run and rules on every claim with the same gated code. Then it runs every planted mistake again, live.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal" id="brochure"><summary>What it does for each person on your team</summary><div class="in">
+      <p><b>Chief executive.</b> Receipts, audit logs and licences rest on hashes. This shows that yours hold.</p>
+      <p><b>Finance.</b> A wrong hash is found in a minute now, in place of a dispute over records later.</p>
+      <p><b>Operations.</b> One command stops a build when a hash is wrong.</p>
+      <p><b>Security.</b> Every wrong length is listed, with its cause, in a report another person can re-run.</p>
+      <p><b>Developers.</b> The line number and the reason, so the fix is usually one line.</p></div></details>
+    <details class="honest reveal" id="compare"><summary>How it compares with what you do now</summary><div class="in">
+      <table class="cmp"><tr><th>Way</th><th>What it finds</th></tr>
+      <tr><td>Testing "abc" and the empty text</td><td>Misses 8 of our 11 planted mistakes. The build measures this each time</td></tr>
+      <tr><td>Published test vectors</td><td>Strong, once somebody wires each hash in your code to them by hand</td></tr>
+      <tr><td>Hash Proof</td><td>Finds the hashes itself, wires them up itself, and names the cause</td></tr></table></div></details>
+    <details class="honest reveal" id="adopt"><summary>Roll it out: one command, or one line in your build</summary><div class="in">
+      <p><b>On your machine.</b> Clone the repository, then: <code>node bin/hash-proof.mjs your-folder --json report.json</code>. It exits 1 when a hash is wrong.</p>
+      <p><b>On GitHub.</b> Add one step to your workflow: <code>uses: sjgant80-hub/hash-proof@main</code>.</p>
+      <p><b>Day one:</b> scan everything. <b>Week one:</b> fix what is wrong. <b>After that:</b> the build step keeps it right.</p>
+      <p><b>Support and ownership.</b> MIT licence. You keep the code and it runs without us. Questions go to the repository's issues page.</p></div></details>
+    <details class="honest reveal" id="security"><summary>Security and data protection</summary><div class="in">
+      <p><b>Your code stays with you.</b> The page's own rules let it fetch only from the address it came from, and it sends nothing.</p>
+      <p><b>The hash code runs.</b> It runs in a worker with no page, no storage of yours and a time limit. The command line runs it on your machine, so point that at code you would run anyway.</p>
+      <p><b>No account, no tracking, no personal data.</b></p></div></details>
+    <details class="honest reveal" id="blueprint"><summary>The blueprint: how it is built</summary><div class="in">
+      <p><b>slice</b> reads the code, follows each name to its real declaration and cuts out the hash with only what it needs. <b>probe</b> holds the 589 inputs and works out how your code wants to be called.</p>
+      <p><b>judge</b> compares the answers with the platform's own hash and works the cause out from which lengths failed. <b>controls</b> holds 11 broken and 14 sound hashes with known answers.</p>
+      <p>Every deciding file is tested by planting bugs in it; <a href="data/gates.json">the record</a> shows how many were caught. The design kit and the sound SHA-256 are our own shared parts.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p><p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p></div></details>
+    <details class="honest reveal" id="paper"><summary>White paper: why a hash can pass its tests and still be wrong</summary><div class="in">
+      <p>SHA-256 works in blocks of 64 bytes. Before it starts, it adds a marker byte, zeros, and the message length in the last eight bytes.</p>
+      <p>At 55 bytes left over, the marker and the length fit exactly. At 56, they do not, and a second block is needed. Writing that boundary by hand is where people slip.</p>
+      <p>The result is a function that is right for most messages and wrong for one length in 64. Two programs then disagree about the same file, and each blames the other.</p>
+      <p>Text is the second trap. An emoji takes four bytes. Code that encodes each half on its own gives a digest no other program will match. That was the second mistake we found in our own work.</p>
+      <p>So the test must cover every length across several blocks, both sides of the large edges, real text, and a window into a larger buffer. That is what the 589 inputs are.</p></div></details>
+    <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
+      <p><b>Right means right on 589 inputs,</b> up to 65,537 bytes. It is a test, not a mathematical proof.</p>
+      <p><b>It reads JavaScript and web pages.</b> TypeScript is not read. Minified bundles are often not reached, and it says so.</p>
+      <p><b>It covers SHA-1, SHA-256, SHA-384 and SHA-512.</b> Other hashes are not looked for.</p>
+      <p><b>A failed claim stays.</b> Two of our own hashes were wrong. That claim is on this page, in red.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Hash Proof</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

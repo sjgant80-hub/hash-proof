@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hash Proof</title>
+<meta name="description" content="Drop in any JavaScript. Hash Proof finds the hand-written SHA in it, runs it alone on 589 inputs, and names every length where it is wrong. Nothing leaves your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+#tool textarea{width:100%;min-height:130px;background:#02070c;color:inherit;border:1px solid rgba(127,227,255,.28);border-radius:12px;padding:12px;font:13px/1.5 'JetBrains Mono',monospace;resize:vertical}
+#tool .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}#tool.over textarea{border-color:#7fe3ff}
+#tool h3{margin-top:0}#files{max-width:100%}.res{margin-top:16px;text-align:left}.res .srow{align-items:flex-start}.res .nm span{display:block}
+.flow{width:100%;height:auto;max-width:900px}.flow text{fill:currentColor;font:13px 'Hanken Grotesk',sans-serif}.flow rect{fill:rgba(127,227,255,.07);stroke:rgba(127,227,255,.45)}.flow path{stroke:#7fe3ff;fill:none;stroke-width:1.5}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}table.cmp td,table.cmp th{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · Hash Proof</p>
+    <h1>Is your hash <em>right?</em></h1>
+    <p class="sub">Drop in any JavaScript. Hash Proof finds the hand-written SHA in it, runs it alone on 589 inputs, and names every length where it is wrong. Nothing leaves your browser.</p>
+    <div class="glass" id="tool" style="text-align:left"><h3>Check your code</h3>
+      <label for="code">Paste JavaScript or a whole web page, or drop files here</label>
+      <textarea id="code" spellcheck="false" placeholder="function sha256(message) { … }"></textarea>
+      <div class="row"><button id="check" class="btn primary" type="button">Check it</button><input id="files" type="file" multiple accept=".js,.mjs,.cjs,.html,.htm" aria-label="Choose files to check"></div>
+      <div class="row"><button id="broken" class="btn ghost" type="button">Load one with a real bug</button><button id="save" class="btn ghost" type="button">Save the report</button></div>
+      <p class="out" id="out" aria-live="polite">Nothing checked yet.</p>
+      <div class="res stack" id="results"></div>
+    </div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its claims</p>
+</header>
+
+<section class="pad" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Three steps, <b>one minute.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">1</div><div class="nm"><b>Give it your code</b><span>Paste it, choose files, or drop them on the box. A whole web page works too.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>Read the verdict</b><span>Right, wrong with the cause, or not reached. It never calls a hash right that it could not run.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>Save the report, fix, check again</b><span>The report names each file by its own hash. Need a sound one? <a href="vendor/light/sha256.mjs" download>Take ours</a>, checked the same way.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">We ran it on ourselves first</p>
+    <h2 class="claim reveal">One sealed run over <b>our own code.</b></h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. <span class="tag gd">sealing now</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Cut it out. Run it alone. <b>Compare.</b></h2>
+    <svg class="flow reveal" viewBox="0 0 900 190" role="img" aria-label="Your file goes to the slicer, then a sealed-off worker, then the judge, which compares it with the browser's own hash and gives a verdict.">
+      <g><rect x="5" y="20" width="150" height="70" rx="10"/><text x="20" y="50">Your file</text><text x="20" y="70">found: 1 SHA table</text></g>
+      <g><rect x="190" y="20" width="160" height="70" rx="10"/><text x="205" y="50">Slicer</text><text x="205" y="70">keeps what it needs</text></g>
+      <g><rect x="385" y="20" width="160" height="70" rx="10"/><text x="400" y="50">Worker, on its own</text><text x="400" y="70">589 inputs, 20 s limit</text></g>
+      <g><rect x="580" y="20" width="130" height="70" rx="10"/><text x="595" y="50">Judge</text><text x="595" y="70">same or not?</text></g>
+      <g><rect x="745" y="20" width="150" height="70" rx="10"/><text x="760" y="50">Verdict</text><text x="760" y="70">wrong at 55, 119…</text></g>
+      <g><rect x="545" y="125" width="200" height="50" rx="10"/><text x="560" y="155">Your browser's own SHA</text></g>
+      <path d="M155 55h33M350 55h33M545 55h33M710 55h33M645 125v-33"/>
+    </svg>
+    <p class="sub2 reveal">The trace is a real one. A hash in one of our own projects was wrong whenever the length left 55 after dividing by 64. It passed its own tests, because no test used those lengths.</p>
+  </div>
+</section>
+
+<section class="pad alt" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The claims, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">C1</div><div class="nm"><b>Nothing was skipped</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">C2</div><div class="nm"><b>It catches what is broken</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">C3</div><div class="nm"><b>It accuses nobody falsely</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">C4</div><div class="nm"><b>It reaches real code</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">C5</div><div class="nm"><b>Our own hashes are all right</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run and rules on every claim with the same gated code. Then it runs every planted mistake again, live.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal" id="brochure"><summary>What it does for each person on your team</summary><div class="in">
+      <p><b>Chief executive.</b> Receipts, audit logs and licences rest on hashes. This shows that yours hold.</p>
+      <p><b>Finance.</b> A wrong hash is found in a minute now, in place of a dispute over records later.</p>
+      <p><b>Operations.</b> One command stops a build when a hash is wrong.</p>
+      <p><b>Security.</b> Every wrong length is listed, with its cause, in a report another person can re-run.</p>
+      <p><b>Developers.</b> The line number and the reason, so the fix is usually one line.</p></div></details>
+    <details class="honest reveal" id="compare"><summary>How it compares with what you do now</summary><div class="in">
+      <table class="cmp"><tr><th>Way</th><th>What it finds</th></tr>
+      <tr><td>Testing "abc" and the empty text</td><td>Misses 8 of our 11 planted mistakes. The build measures this each time</td></tr>
+      <tr><td>Published test vectors</td><td>Strong, once somebody wires each hash in your code to them by hand</td></tr>
+      <tr><td>Hash Proof</td><td>Finds the hashes itself, wires them up itself, and names the cause</td></tr></table></div></details>
+    <details class="honest reveal" id="adopt"><summary>Roll it out: one command, or one line in your build</summary><div class="in">
+      <p><b>On your machine.</b> Clone the repository, then: <code>node bin/hash-proof.mjs your-folder --json report.json</code>. It exits 1 when a hash is wrong.</p>
+      <p><b>On GitHub.</b> Add one step to your workflow: <code>uses: sjgant80-hub/hash-proof@main</code>.</p>
+      <p><b>Day one:</b> scan everything. <b>Week one:</b> fix what is wrong. <b>After that:</b> the build step keeps it right.</p>
+      <p><b>Support and ownership.</b> MIT licence. You keep the code and it runs without us. Questions go to the repository's issues page.</p></div></details>
+    <details class="honest reveal" id="security"><summary>Security and data protection</summary><div class="in">
+      <p><b>Your code stays with you.</b> The page's own rules let it fetch only from the address it came from, and it sends nothing.</p>
+      <p><b>The hash code runs.</b> It runs in a worker with no page, no storage of yours and a time limit. The command line runs it on your machine, so point that at code you would run anyway.</p>
+      <p><b>No account, no tracking, no personal data.</b></p></div></details>
+    <details class="honest reveal" id="blueprint"><summary>The blueprint: how it is built</summary><div class="in">
+      <p><b>slice</b> reads the code, follows each name to its real declaration and cuts out the hash with only what it needs. <b>probe</b> holds the 589 inputs and works out how your code wants to be called.</p>
+      <p><b>judge</b> compares the answers with the platform's own hash and works the cause out from which lengths failed. <b>controls</b> holds 11 broken and 14 sound hashes with known answers.</p>
+      <p>Every deciding file is tested by planting bugs in it; <a href="data/gates.json">the record</a> shows how many were caught. The design kit and the sound SHA-256 are our own shared parts.</p>
+      <p>Powered by the Konomi architecture, created by Thomas Frumkin.</p><p>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</p></div></details>
+    <details class="honest reveal" id="paper"><summary>White paper: why a hash can pass its tests and still be wrong</summary><div class="in">
+      <p>SHA-256 works in blocks of 64 bytes. Before it starts, it adds a marker byte, zeros, and the message length in the last eight bytes.</p>
+      <p>At 55 bytes left over, the marker and the length fit exactly. At 56, they do not, and a second block is needed. Writing that boundary by hand is where people slip.</p>
+      <p>The result is a function that is right for most messages and wrong for one length in 64. Two programs then disagree about the same file, and each blames the other.</p>
+      <p>Text is the second trap. An emoji takes four bytes. Code that encodes each half on its own gives a digest no other program will match. That was the second mistake we found in our own work.</p>
+      <p>So the test must cover every length across several blocks, both sides of the large edges, real text, and a window into a larger buffer. That is what the 589 inputs are.</p></div></details>
+    <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
+      <p><b>Right means right on 589 inputs,</b> up to 65,537 bytes. It is a test, not a mathematical proof.</p>
+      <p><b>It reads JavaScript and web pages.</b> TypeScript is not read. Minified bundles are often not reached, and it says so.</p>
+      <p><b>It covers SHA-1, SHA-256, SHA-384 and SHA-512.</b> Other hashes are not looked for.</p>
+      <p><b>A failed claim stays.</b> Two of our own hashes were wrong. That claim is on this page, in red.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Hash Proof</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.<br>DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
+  </div>
+</footer>
+<script type="module">
+// vendor/house/crystal.js, inlined byte for byte (imports read the scopes above; export removed)
+const CRYSTAL = (() => {
+// crystal.js — the house hero: a living crystal, drawn by one fragment shader. No library is fetched.
+//
+// It is a real solid, not a picture of one: a 32-faced gem (an icosahedron cut by a dodecahedron) that every pixel's
+// ray is intersected with exactly. Light is bent into the body, carried through it, turned back where it cannot leave
+// and bent out again, once for each of three colours, so the facets split light the way glass does. The body absorbs
+// as it carries; its edges burn; a slow lattice of light moves inside it.
+//
+// And it is bound to data. Each of the 32 faces holds a state the page gives it: dark, proven (cyan), sealing (gold,
+// breathing) or failed (red, kept). A page lights a face only for a receipt it has re-derived, so the crystal is the
+// record, not decoration. A face can be pointed at and pressed: the page is told which one.
+//
+//   mount(canvas, options) → { setFaces, setEnergy, setCentre, onHover, onPick, redraw, destroy, FACES }   or null
+// It decides nothing. With no WebGL the canvas is left as it is (the page's own background shows) and null is returned.
+
+const FACES = 32;
+const STATE = { dark: 0, proven: 1, sealing: 2, failed: 3 };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; };
+// ten icosahedron normals, then six dodecahedron normals; each stands for a pair of opposite faces (i and i + 16)
+const NORMALS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1], [0, 1, PHI + 1], [0, -1, PHI + 1], [PHI + 1, 0, 1], [-PHI - 1, 0, 1], [1, PHI + 1, 0], [-1, PHI + 1, 0], [0, PHI, 1], [0, -PHI, 1], [1, 0, PHI], [-1, 0, PHI], [PHI, 1, 0], [-PHI, 1, 0]].map(unit);
+const R_ICOSA = 1.2, R_CUT = 1.37, CAMERA = 5.2, FOV = 0.8284;
+
+const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FRAG = `
+precision highp float;
+uniform vec2 uRes; uniform float uTime; uniform mat3 uRot; uniform mat3 uInv; uniform vec3 uCen;
+uniform vec3 uN[16]; uniform float uR[16]; uniform float uState[32]; uniform float uEnergy; uniform float uHot;
+const vec3 CYAN = vec3(0.286, 0.910, 0.784); const vec3 GOLD = vec3(1.0, 0.812, 0.416); const vec3 RED = vec3(1.0, 0.42, 0.42);
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 tint(float s){ return s < 0.5 ? vec3(0.0) : s < 1.5 ? CYAN : s < 2.5 ? GOLD : RED; }
+// the solid: sixteen pairs of planes. Where a ray enters and leaves, through which faces, and how near an edge.
+bool solid(vec3 ro, vec3 rd, out float tN, out float tF, out vec3 nN, out vec3 nF, out float sN, out float sF, out float eN, out float eF, out float iN){
+  tN = -1e9; tF = 1e9; float tN2 = -1e9; float tF2 = 1e9; nN = vec3(0.0); nF = vec3(0.0); sN = 0.0; sF = 0.0; iN = -1.0;
+  for (int i = 0; i < 16; i++){
+    vec3 n = uN[i]; float dn = dot(rd, n); dn = abs(dn) < 1e-5 ? 1e-5 : dn; float po = dot(ro, n);
+    float tp = (uR[i] - po) / dn; float tm = (-uR[i] - po) / dn;
+    float ta; float tb; vec3 na; vec3 nb; float sa; float sb; float ia;
+    if (dn < 0.0) { ta = tp; na = n; sa = uState[i]; ia = float(i); tb = tm; nb = -n; sb = uState[i + 16]; }
+    else { ta = tm; na = -n; sa = uState[i + 16]; ia = float(i) + 16.0; tb = tp; nb = n; sb = uState[i]; }
+    if (ta > tN) { tN2 = tN; tN = ta; nN = na; sN = sa; iN = ia; } else if (ta > tN2) { tN2 = ta; }
+    if (tb < tF) { tF2 = tF; tF = tb; nF = nb; sF = sb; } else if (tb < tF2) { tF2 = tb; }
+  }
+  eN = tN - tN2; eF = tF2 - tF;
+  return tN < tF && tF > 0.0;
+}
+// what the crystal reflects and bends: a dark sea, three lamps, a horizon, slow bars of light
+vec3 world(vec3 d){
+  vec3 c = mix(vec3(0.0006, 0.003, 0.006), vec3(0.006, 0.028, 0.042), pow(clamp(d.y * 0.5 + 0.5, 0.0, 1.0), 1.5));
+  c += CYAN * 2.2 * pow(max(dot(d, normalize(vec3(0.6, 0.7, 0.4))), 0.0), 26.0);
+  c += vec3(0.6, 0.8, 1.0) * 1.3 * pow(max(dot(d, normalize(vec3(-0.7, 0.3, 0.5))), 0.0), 60.0);
+  c += GOLD * 0.55 * pow(max(dot(d, normalize(vec3(0.1, -0.8, 0.5))), 0.0), 28.0);
+  c += vec3(0.15, 0.5, 0.45) * exp(-abs(d.y) * 14.0) * 0.12;
+  float bars = smoothstep(0.9, 1.0, sin(d.x * 9.0 + d.z * 5.0 + uTime * 0.07) * 0.5 + 0.5);
+  return c + vec3(0.5, 0.9, 0.85) * bars * 0.22 * smoothstep(-0.2, 0.6, d.y);
+}
+// one colour of light through the body: bent in, carried, turned back once if it cannot leave, bent out
+vec3 through(vec3 p, vec3 rd, vec3 n, float ior, out float path, out float sX, out float eX){
+  vec3 d = refract(rd, n, 1.0 / ior); vec3 o = p - n * 0.003; vec3 leave = d; path = 0.0; sX = 0.0; eX = 1.0;
+  for (int b = 0; b < 2; b++){
+    float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+    solid(o, d, tN, tF, nN, nF, sN, sF, eN, eF, iN);
+    path += max(tF, 0.0);
+    if (b == 0) { sX = sF; eX = eF; }
+    vec3 r = refract(d, -nF, ior);
+    if (dot(r, r) > 0.0) { leave = r; break; }
+    vec3 q = o + d * tF; d = reflect(d, -nF); o = q - nF * 0.003; leave = d;
+  }
+  return leave;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = vec3(0.0, 0.0, ${CAMERA.toFixed(1)}); vec3 rd = normalize(vec3(uv * ${FOV.toFixed(4)}, -1.0));
+  // the room: depth, a breath of light round the crystal, three drifts of dust
+  vec3 col = mix(vec3(0.0002, 0.0008, 0.0016), vec3(0.0016, 0.0042, 0.0085), exp(-length(uv - vec2(0.36, 0.3)) * 1.9));
+  float near = length(cross(rd, uCen - ro));
+  col += CYAN * 0.010 * uEnergy * exp(-near * near * 0.42);
+  for (int k = 0; k < 3; k++){
+    float sc = 14.0 + float(k) * 11.0; vec2 g = uv * sc + vec2(uTime * 0.010 * float(k + 1), uTime * 0.006);
+    vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + float(k) * 17.0);
+    vec2 o = vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5; float tw = 0.5 + 0.5 * sin(uTime * (0.6 + h * 2.0) + h * 40.0);
+    col += vec3(0.56, 0.91, 0.85) * smoothstep(0.045, 0.0, length(f - o * 0.7)) * step(0.9, h) * tw * (0.22 - 0.05 * float(k));
+  }
+  vec3 lo = uInv * (ro - uCen); vec3 ld = uInv * rd;
+  float tN; float tF; vec3 nN; vec3 nF; float sN; float sF; float eN; float eF; float iN;
+  if (solid(lo, ld, tN, tF, nN, nF, sN, sF, eN, eF, iN) && tN > 0.0){
+    vec3 p = lo + ld * tN; float facing = max(dot(-ld, nN), 0.0); float fres = pow(1.0 - facing, 3.0);
+    float pa; float sa; float ea; float pathG; float sX; float eX;
+    vec3 dr = through(p, ld, nN, 1.41, pa, sa, ea);
+    vec3 dg = through(p, ld, nN, 1.45, pathG, sX, eX);
+    vec3 db = through(p, ld, nN, 1.50, pa, sa, ea);
+    vec3 bent = vec3(world(uRot * dr).r, world(uRot * dg).g, world(uRot * db).b);
+    vec3 body = exp(-pathG * vec3(1.5, 0.38, 0.52) * 0.8);
+    vec3 c = mix(bent * body, world(uRot * reflect(ld, nN)), 0.06 + 0.9 * fres);
+    vec3 cN = tint(sN); vec3 cX = tint(sX);
+    float breath = (sN > 1.5 && sN < 2.5) ? 0.6 + 0.4 * sin(uTime * 1.8 + iN) : 1.0;
+    c += cN * (0.012 + 0.10 * fres) * breath * uEnergy;                 // a lit face glows from within
+    c += cX * 0.03 * body.g * uEnergy;                                  // the far side, seen through the body
+    float edge = exp(-eN * 90.0) + 0.35 * exp(-eX * 60.0) * body.g;      // edges burn
+    c += mix(vec3(0.16, 0.55, 0.48), cN, step(0.5, sN)) * edge * (0.35 + 0.45 * uEnergy);
+    vec3 mid = p + refract(ld, nN, 1.0 / 1.45) * pathG * 0.5;           // the lattice of light inside
+    c += CYAN * pow(noise(mid * 3.2 + vec3(0.0, uTime * 0.12, uTime * 0.05)), 3.0) * 0.05 * uEnergy;
+    c += vec3(0.5, 0.9, 0.85) * (1.0 - step(0.5, abs(iN - uHot))) * 0.07;         // the face under the pointer
+    col = c;
+  }
+  col *= 1.0 - 0.5 * pow(length(uv * vec2(0.75, 1.0)), 2.2);
+  col = 1.0 - exp(-col * 2.4);
+  col = pow(col, vec3(0.4545)); col = mix(col, col * col * (3.0 - 2.0 * col), 0.65) + (hash(gl_FragCoord.xy + uTime) - 0.5) * 0.014;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+const mul = (m, v) => [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
+// rot(yaw, pitch) → the turn of the crystal as a column-major 3×3, and its inverse (its transpose)
+function rot(yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+  const m = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+  return { m, inv: [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]] };
+}
+// faceAt(u, v, aspect, turn, centre, cut) → the face (0…31) a ray through that point of the screen enters by, or -1.
+// u, v run 0…1 from the top left. The same sum the shader does, so the page and the picture agree on which face it is.
+function faceAt(u, v, aspect, turn, centre, cut) {
+  const x = (u - 0.5) * aspect * FOV, y = (0.5 - v) * FOV, l = Math.hypot(x, y, 1);
+  const rd = mul(turn.inv, [x / l, y / l, -1 / l]), ro = mul(turn.inv, [-centre[0], -centre[1], CAMERA - centre[2]]);
+  let tN = -1e9, tF = 1e9, face = -1;
+  for (let i = 0; i < 16; i++) {
+    const n = NORMALS[i], r = i < 10 ? R_ICOSA : cut;
+    let dn = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2]; if (Math.abs(dn) < 1e-5) dn = 1e-5;
+    const po = ro[0] * n[0] + ro[1] * n[1] + ro[2] * n[2], tp = (r - po) / dn, tm = (-r - po) / dn;
+    const ta = dn < 0 ? tp : tm, tb = dn < 0 ? tm : tp;
+    if (ta > tN) { tN = ta; face = dn < 0 ? i : i + 16; }
+    if (tb < tF) tF = tb;
+  }
+  return tN < tF && tN > 0 ? face : -1;
+}
+
+function mount(canvas, options) {
+  const opt = options || {};
+  let gl = null;
+  try { gl = canvas && canvas.getContext ? canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }) : null; } catch { gl = null; }
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(prog, n);
+  const u = { res: U('uRes'), time: U('uTime'), rot: U('uRot'), inv: U('uInv'), cen: U('uCen'), n: U('uN[0]'), r: U('uR[0]'), state: U('uState[0]'), energy: U('uEnergy'), hot: U('uHot') };
+  gl.uniform3fv(u.n, new Float32Array(NORMALS.flat()));
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { faces: new Float32Array(FACES), energy: opt.energy ?? 0.8, target: opt.energy ?? 0.8, centre: [0, 0, 0], yaw: 0.5, pitch: 0.18, vy: 0, vp: 0, drag: null, hot: -1, scale: 1, ms: 16, t: 0, last: 0, seen: true, raf: 0, dead: false, hover: null, pick: null, turn: rot(0.5, 0.18), cut: R_CUT };
+  const size = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, d = Math.min(1.5, globalThis.devicePixelRatio || 1) * S.scale;
+    const W = Math.max(2, Math.round(w * d)), H = Math.max(2, Math.round(h * d));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    S.centre = typeof opt.centre === 'function' ? opt.centre(w, h) : [w > 820 ? 1.25 : 0, w > 820 ? 0 : 0.55, 0];
+  };
+  const draw = () => {
+    size();
+    S.turn = rot(S.yaw, S.pitch);
+    S.cut = R_CUT + 0.07 * Math.sin(S.t * 0.35);                        // the cut faces open and close: it breathes
+    const r = new Float32Array(16); for (let i = 0; i < 16; i++) r[i] = i < 10 ? R_ICOSA : S.cut;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform1f(u.time, S.t); gl.uniformMatrix3fv(u.rot, false, new Float32Array(S.turn.m)); gl.uniformMatrix3fv(u.inv, false, new Float32Array(S.turn.inv));
+    gl.uniform3f(u.cen, S.centre[0], S.centre[1], S.centre[2]); gl.uniform1fv(u.r, r); gl.uniform1fv(u.state, S.faces); gl.uniform1f(u.energy, S.energy); gl.uniform1f(u.hot, S.hot);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const frame = (now) => {
+    if (S.dead) return;
+    S.raf = requestAnimationFrame(frame);
+    if (!S.seen || (typeof document !== 'undefined' && document.hidden)) { S.last = now; return; }
+    const dt = Math.min(0.05, (now - (S.last || now)) / 1000); S.last = now;
+    S.ms += ((dt * 1000) - S.ms) * 0.08;
+    if (S.ms > 30 && S.scale > 0.45) S.scale *= 0.92; else if (S.ms < 14 && S.scale < 1) S.scale = Math.min(1, S.scale * 1.03);
+    if (!still) { S.t += dt; if (!S.drag) { S.yaw += dt * 0.16 + S.vy; S.pitch += (0.18 + 0.12 * Math.sin(S.t * 0.22) - S.pitch) * 0.02 + S.vp; S.vy *= 0.94; S.vp *= 0.94; } }
+    S.energy += (S.target - S.energy) * 0.04;
+    draw();
+  };
+  const where = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height, b.width / b.height]; };
+  const face = (e) => { const [x, y, asp] = where(e); return faceAt(x, y, asp, S.turn, S.centre, S.cut); };
+  const down = (e) => { S.drag = { x: e.clientX, y: e.clientY, moved: 0 }; };
+  const move = (e) => {
+    if (S.drag) { const dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; S.drag.x = e.clientX; S.drag.y = e.clientY; S.drag.moved += Math.abs(dx) + Math.abs(dy); S.yaw += dx * 0.006; S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch + dy * 0.006)); S.vy = dx * 0.0006; S.vp = 0; if (still) draw(); return; }
+    const f = face(e); if (f !== S.hot) { S.hot = f; canvas.style.cursor = f >= 0 ? 'pointer' : 'grab'; if (S.hover) S.hover(f, e); if (still) draw(); }
+  };
+  const up = (e) => { const d = S.drag; S.drag = null; if (d && d.moved < 6 && S.pick) { const f = face(e); if (f >= 0) S.pick(f, e); } };
+  const leave = () => { S.drag = null; if (S.hot !== -1) { S.hot = -1; if (S.hover) S.hover(-1, null); if (still) draw(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointerleave', leave);
+  canvas.style.cursor = 'grab'; canvas.style.touchAction = 'pan-y';
+  let io = null;
+  if (typeof IntersectionObserver === 'function') { io = new IntersectionObserver((es) => { for (const e of es) S.seen = e.isIntersecting; }); io.observe(canvas); }
+  const onSize = () => { if (still) draw(); };
+  if (typeof addEventListener === 'function') addEventListener('resize', onSize);
+  draw();
+  S.raf = requestAnimationFrame(frame);
+  return {
+    FACES,
+    setFaces(states) { for (let i = 0; i < FACES; i++) S.faces[i] = Number(states && states[i]) || 0; if (still) draw(); },
+    setEnergy(x) { S.target = Math.max(0, Math.min(1.4, Number(x) || 0)); },
+    setCentre(fn) { opt.centre = fn; if (still) draw(); },
+    onHover(fn) { S.hover = fn; }, onPick(fn) { S.pick = fn; },
+    redraw: draw,
+    destroy() { S.dead = true; cancelAnimationFrame(S.raf); if (io) io.disconnect(); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointerleave', leave); if (typeof removeEventListener === 'function') removeEventListener('resize', onSize); },
+  };
+}
+return { FACES, STATE, NORMALS, rot, faceAt, mount };
+})();
+
+// vendor/house/house.js, inlined byte for byte (imports read the scopes above; export removed)
+const HOUSE = (() => {
+// house.js — the kit's motion: what makes a house page feel alive without saying anything untrue.
+//   reveal(root)          sections rise into place as they are reached
+//   light(root)           a soft light follows the pointer across cards
+//   count(el, text)       a receipt's number runs up to its value when first seen; the value written is exactly `text`
+//   bindScroll(crystal)   the crystal's light answers the scroll: brightest at the top, quieter as the page is read
+// Each is safe to call with nothing to act on, and does nothing where motion is not wanted.
+const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function reveal(root) {
+  const els = root && root.querySelectorAll ? [...root.querySelectorAll('.reveal')] : [];
+  if (typeof IntersectionObserver !== 'function' || still()) return;                 // nothing is hidden, so nothing needs showing
+  if (root.documentElement && root.documentElement.classList) root.documentElement.classList.add('js');   // only now may .reveal start hidden
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.14 });
+  for (const el of els) io.observe(el);
+}
+
+function light(root) {
+  if (!root || !root.addEventListener || still()) return;
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.act') : null;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - b.left}px`); card.style.setProperty('--my', `${e.clientY - b.top}px`);
+  });
+}
+
+// count(el, text): text is the final, true text of the number (for example "31.6%"). Only its digits move, and only
+// on the way in: when it stops, the element holds exactly `text`.
+function count(el, text) {
+  const final = String(text), m = final.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!el || !m || still() || typeof requestAnimationFrame !== 'function' || typeof IntersectionObserver !== 'function') { if (el) el.textContent = final; return; }
+  const to = Number(m[2]), places = (m[2].split('.')[1] || '').length;
+  el.textContent = final;
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), run = (now) => { const k = Math.min(1, (now - t0) / 900), ease = 1 - (1 - k) ** 3; el.textContent = k < 1 ? `${m[1]}${(to * ease).toFixed(places)}${m[3]}` : final; if (k < 1) requestAnimationFrame(run); };
+    requestAnimationFrame(run);
+  }, { threshold: 0.4 });
+  io.observe(el);
+}
+
+function bindScroll(crystal, base) {
+  if (!crystal || typeof addEventListener !== 'function') return;
+  const top = base ?? 1, set = () => crystal.setEnergy(top * Math.max(0.35, 1 - (globalThis.scrollY || 0) / ((globalThis.innerHeight || 800) * 1.2)));
+  addEventListener('scroll', set, { passive: true }); set();
+}
+return { reveal, light, count, bindScroll };
+})();
+
+// src/slice.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SLICE = (() => {
+// slice.mjs — cut the hash code out of any JavaScript, with exactly what it needs to run alone, and nothing else.
+//
+//   mask(src)     → the same length, with every comment, string, template text and regular expression blanked to spaces
+//   scripts(text) → the JavaScript in a file: an HTML page's inline scripts, or the text itself
+//   decls(src)    → every named function, class and variable, with where it starts, ends, and the block it is visible in
+//   slices(src)   → { tables, found: [{ name, code, table, line, size }] }: each named thing that reaches a hash's constant table
+// Pure and total: text in, data out. Nothing here runs the code it reads.
+const text = (x) => (typeof x === 'string' ? x : '');
+const WORD = /[\w$]/;
+// a slash after one of these starts a regular expression; after anything else it divides
+const BEFORE_REGEX = /(?:^|[(,=:[!&|?{};+\-*%~^<>\n]|\b(?:return|typeof|case|in|of|void|delete))\s*$/;
+// the first round constant of SHA-1, and of SHA-256 (which is also the high half of the first one of SHA-512)
+const TABLE = /0x5a827999|\b1518500249\b|0x428a2f98|\b1116352408\b/gi;
+
+function mask(input) {
+  const src = text(input), out = src.split('');
+  const blank = (a, b) => { for (let k = a; k < b; k++) if (out[k] !== '\n') out[k] = ' '; };
+  const until = (from, end) => { const k = src.indexOf(end, from); return k < 0 ? src.length : k + end.length; };
+  // quoted(i, q) → just past the closing quote (or the end of the line, for an unclosed one)
+  const quoted = (i, q) => { let k = i + 1; while (k < src.length && src[k] !== q && src[k] !== '\n') k += src[k] === '\\' ? 2 : 1; return Math.min(k + 1, src.length); };
+  const regex = (i) => { let k = i + 1, set = false; while (k < src.length && src[k] !== '\n' && (set || src[k] !== '/')) { if (src[k] === '[') set = true; if (src[k] === ']') set = false; k += src[k] === '\\' ? 2 : 1; } return Math.min(k + 1, src.length); };
+  const holes = [];   // brace depth inside each open ${ } of a template
+  let i = 0;
+  const template = (from) => { let k = from; while (k < src.length && src[k] !== '`') { if (src[k] === '$' && src[k + 1] === '{') { blank(from, k); holes.push(0); return k + 2; } k += src[k] === '\\' ? 2 : 1; } blank(from, k); return k + 1; };
+  while (i < src.length) {
+    const c = src[i], d = src[i + 1];
+    let end = 0;
+    if (c === '/' && d === '/') end = until(i, '\n');
+    else if (c === '/' && d === '*') end = until(i + 2, '*/');
+    else if (c === '"' || c === "'") end = quoted(i, c);
+    else if (c === '/' && BEFORE_REGEX.test(out.slice(Math.max(0, i - 24), i).join(''))) end = regex(i);
+    if (end) { blank(i, end); i = end; continue; }
+    if (c === '`') { i = template(i + 1); continue; }
+    if (holes.length && c === '{') holes[holes.length - 1]++;
+    if (holes.length && c === '}' && holes[holes.length - 1]-- === 0) { holes.pop(); i = template(i + 1); continue; }
+    i++;
+  }
+  return out.join('');
+}
+
+function scripts(input) {
+  const src = text(input);
+  if (!/<script\b/i.test(src) || !/^\s*</.test(src)) return [src];
+  return [...src.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter((m) => !/\btype\s*=\s*(?!["']?(?:module|(?:text|application)\/javascript)\b)/i.test(m[1])).map((m) => m[2]);
+}
+
+// blocks(m) → every { } pair as [open, close], from masked text
+function blocks(m) {
+  const open = [], out = [];
+  for (const x of m.matchAll(/[{}]/g)) if (x[0] === '{') open.push(x.index); else if (open.length) out.push([open.pop(), x.index]);
+  return out;
+}
+
+// statementEnd(m, from) → where a `const x = …` ends: a semicolon, a bracket that closes something outside it, or a
+// line end where neither side carries the expression on
+function statementEnd(m, from) {
+  let depth = 0;
+  for (let k = from; k < m.length; k++) {
+    const c = m[k];
+    if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) { if (depth === 0) return k; depth--; }
+    else if (depth === 0 && c === ';') return k;
+    else if (depth === 0 && c === '\n' && !/[=,+\-*/&|?:<>^%~!(]\s*$/.test(m.slice(Math.max(from, k - 200), k)) && !/^\s*[=,+\-*/&|?:<>^%.)(]/.test(m.slice(k, k + 200))) return k;
+  }
+  return m.length;
+}
+
+function decls(input) {
+  const m = mask(input), pairs = blocks(m), out = [];
+  const closing = new Map(pairs);
+  const scope = (at) => pairs.filter(([a, b]) => a < at && at < b).reduce((s, p) => (p[0] > s[0] ? p : s), [-1, m.length]);
+  for (const x of m.matchAll(/(?<![\w$.])(?:(?:async\s+)?function\b\s*\*?\s*([\w$]+)|class\s+([\w$]+))/g)) {
+    // the body is the first block after the parameters: skip any { } inside them
+    let k = x.index + x[0].length, depth = 0;
+    while (k < m.length && !(m[k] === '{' && depth === 0)) { if (m[k] === '(') depth++; if (m[k] === ')') depth--; k++; }
+    if (closing.has(k)) out.push({ name: x[1] || x[2], start: x.index, end: closing.get(k) + 1, scope: scope(x.index), callable: true });
+  }
+  // a variable in the head of a loop is not a statement: it is left where it is
+  for (const x of m.matchAll(/(?<![\w$.]|\(\s*)(?:const|let|var)\s+(?=[\w$])/g)) {
+    const from = x.index + x[0].length, end = statementEnd(m, from), body = m.slice(from, end);
+    let depth = 0, names = [body.match(/^[\w$]+/)[0]];
+    for (let k = 0; k < body.length; k++) {
+      if ('([{'.includes(body[k])) depth++;
+      if (')]}'.includes(body[k])) depth--;
+      const next = depth === 0 && body[k] === ',' && body.slice(k + 1).match(/^\s*([\w$]+)/);
+      if (next) names.push(next[1]);
+    }
+    for (const name of names) out.push({ name, start: x.index, end, scope: scope(x.index), callable: /=>|\bfunction\b|\bclass\b|\{/.test(body) });
+  }
+  return out.sort((a, b) => a.start - b.start);
+}
+
+function slices(input) {
+  const src = text(input), m = mask(src), all = decls(src);
+  const tables = [...m.matchAll(TABLE)].map((t) => t.index);
+  const inside = (d, at) => d.start <= at && at < d.end;
+  const byName = new Map();
+  for (const d of all) byName.set(d.name, [...(byName.get(d.name) || []), d]);
+  // seen(name, at) → the declaration that name means at that place: the visible one in the smallest block
+  const seen = (name, at) => (byName.get(name) || []).filter((d) => d.scope[0] < at && at < d.scope[1]).reduce((best, d) => (!best || d.scope[0] >= best.scope[0] ? d : best), null);
+  // a word after one dot is a property, not a name; after three dots it is a name being spread
+  const uses = (d) => [...m.slice(d.start, d.end).matchAll(/(?<![\w$]|(?<!\.\.)\.\s?)[A-Za-z_$][\w$]*/g)].map((x) => seen(x[0], d.start + x.index)).filter((u) => u && !(u.start >= d.start && u.end <= d.end));
+  const direct = new Map();
+  const closure = (d) => {
+    const got = new Set([d]);
+    for (const x of got) { if (!direct.has(x)) direct.set(x, uses(x)); for (const u of direct.get(x)) got.add(u); }
+    return [...got];
+  };
+  const found = [];
+  if (tables.length) for (const d of all) {
+    if (!d.callable) continue;
+    const parts = closure(d), table = tables.find((t) => parts.some((p) => inside(p, t)));
+    if (table === undefined) continue;
+    // one copy of each statement, in source order, and none that already sits inside another
+    const kept = parts.filter((p, i) => parts.findIndex((q) => q.start === p.start) === i && !parts.some((q) => q.start < p.start && p.end <= q.end)).sort((a, b) => a.start - b.start);
+    if (kept.some((p) => p.start < d.start && d.end <= p.end)) continue;
+    found.push({ size: kept.reduce((a, p) => a + p.end - p.start, 0), name: d.name, code: kept.map((p) => src.slice(p.start, p.end)).join(';\n'), table, line: src.slice(0, d.start).split('\n').length });
+  }
+  // the hash itself needs the least code, so the smallest pieces come first
+  return { tables: tables.length, found: found.sort((a, b) => a.size - b.size) };
+}
+return { TABLE, mask, scripts, decls, slices };
+})();
+
+// src/probe.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const PROBE = (() => {
+// probe.mjs — what is asked of a hash, and how it is asked.
+//
+//   INPUTS                 every test input, built the same way every time: { id, kind, n, view }
+//   build(input)           → the text or the bytes of one input
+//   observe(source, name, inputs)   run INSIDE the sandbox: finds how the code wants to be called, then calls it on
+//                          everything → { how, text: [hex], bytes: [hex], again, changed } or { error }
+// observe carries everything it uses inside itself, because the sandbox receives it as text.
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+// every length across four blocks, then both sides of the larger edges
+const LENGTHS = [...range(0, 260), ...range(311, 313), ...range(511, 513), ...range(1015, 1025), ...range(4087, 4097), 65527, 65528, 65537];
+const WORDS = [['two-byte', 'caf\u00e9'], ['three-byte', '\u20ac5'], ['four-byte', 'ok \u{1F600}'], ['unpaired', 'a\ud800b']];
+
+const INPUTS = [
+  ...LENGTHS.map((n) => ({ id: `t${n}`, kind: 'text', n })),
+  ...WORDS.map(([id, value]) => ({ id, kind: 'word', value })),
+  ...LENGTHS.map((n) => ({ id: `b${n}`, kind: 'bytes', n })),
+  { id: 'view', kind: 'view', n: 40 },
+];
+
+function build(input) {
+  if (input.kind === 'word') return input.value;
+  if (input.kind === 'text') return Array.from({ length: input.n }, (_, i) => String.fromCharCode(33 + (i * 31) % 90)).join('');
+  const bytes = Uint8Array.from({ length: input.n }, (_, i) => (i * 167 + 13) & 255);
+  if (input.kind === 'bytes') return bytes;
+  // a window into a larger buffer: code that reads .buffer hashes its neighbours too
+  const big = new Uint8Array(input.n + 24).fill(7);
+  big.set(bytes, 8);
+  return big.subarray(8, 8 + input.n);
+}
+
+async function observe(source, name, texts, byteses, known) {
+  const hex = (v) => {
+    if (typeof v === 'string') return /^[0-9a-f]{8,}$/i.test(v) ? v.toLowerCase() : null;
+    // some code hands the digest back inside an answer: { ok: true, hash: '…' }
+    if (v && Object.getPrototypeOf(v) === Object.prototype) return Object.values(v).map(hex).find((h) => h !== null) ?? null;
+    if (v instanceof ArrayBuffer) v = new Uint8Array(v);
+    if (!v || typeof v !== 'object' || !(v.length >= 4)) return null;
+    const list = Array.from(v), wide = v instanceof Uint32Array || v instanceof Int32Array || list.some((x) => x > 255 || x < 0);
+    return list.every(Number.isInteger) ? list.map((x) => (x >>> 0).toString(16).padStart(wide ? 8 : 2, '0')).join('') : null;
+  };
+  let thing;
+  try { thing = new Function(`${source};\nreturn ${name};`)(); } catch (e) { return { error: String((e && e.message) || e) }; }
+  const abcText = 'abc', abcBytes = () => new Uint8Array([97, 98, 99]);
+  const ways = [];
+  const add = (how, call) => ways.push({ how, call });
+  if (typeof thing === 'function') {
+    add(`${name}(input)`, (x) => thing(x));
+    add(`new ${name}().update(input).digest()`, (x) => { const h = new thing(); const r = h.update(x); return (r && r.digest ? r : h).digest(); });
+  }
+  if (thing && typeof thing === 'object') for (const k of Object.keys(thing)) if (typeof thing[k] === 'function') add(`${name}.${k}(input)`, (x) => thing[k](x));
+  const ask = async (call, x) => { try { return hex(await call(x)); } catch { return null; } };
+  const fits = (h) => h !== null && Object.values(known).some((d) => d.startsWith(h));
+  let text = null, bytes = null, odd = null;
+  for (const w of ways) {
+    const t = await ask(w.call, abcText), b = await ask(w.call, abcBytes());
+    if (!text && fits(t)) text = w;
+    if (!bytes && fits(b)) bytes = w;
+    if (!odd && /^(?:\w+\.|new )?_?sha_?(?:1|256|384|512)?_?(?:hex|sync|bytes|digest)?\(/i.test(w.how) && [40, 64, 96, 128].includes((t || b || '').length)) odd = { ...w, on: t ? 'text' : 'bytes' };
+  }
+  if (!text && !bytes && !odd) return { error: 'not a plain hash of its input' };
+  if (!text && !bytes) { if (odd.on === 'text') text = odd; else bytes = odd; }
+  const out = { how: (text || bytes).how, text: null, bytes: null, again: true, changed: false };
+  out.abc = await ask((text || bytes).call, text ? abcText : abcBytes());
+  if (text) { out.text = []; for (const x of texts) out.text.push(await ask(text.call, x)); }
+  if (bytes) { out.bytes = []; for (const x of byteses) { const was = Array.from(x).join(); out.bytes.push(await ask(bytes.call, x)); if (Array.from(x).join() !== was) out.changed = true; } }
+  out.again = (await ask((text || bytes).call, text ? abcText : abcBytes())) === out.abc;
+  return out;
+}
+return { LENGTHS, WORDS, INPUTS, build, observe };
+})();
+
+// src/judge.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const JUDGE = (() => {
+// judge.mjs — rule on what a hash answered, against the platform's own crypto, and name the cause of what is wrong.
+//
+//   ABC                     the published digest of "abc" for each hash: how a piece of code is recognised
+//   judge(seen, truth)      seen: observe()'s answer; truth: { algo: { id: hex } } from the platform
+//                           → { status: 'right' | 'wrong' | 'unreached', algo, how, takes, tested, wrong, cause, note, why }
+//   settle(list)            clears code that is only built on a right hash
+//   overall(list)           one file's verdict from every callable found in it
+// Pure and total. The judge never sees the code it rules on, only its answers.
+const { INPUTS } = PROBE;
+
+const ABC = {
+  'SHA-1': 'a9993e364706816aba3e25717850c26c9cd0d89d',
+  'SHA-256': 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+  'SHA-384': 'cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7',
+  'SHA-512': 'ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f',
+};
+const BLOCK = { 'SHA-1': 64, 'SHA-256': 64, 'SHA-384': 128, 'SHA-512': 128 };
+const FULL = { 40: 'SHA-1', 64: 'SHA-256', 96: 'SHA-384', 128: 'SHA-512' };
+const TEXTS = INPUTS.filter((i) => i.kind === 'text' || i.kind === 'word'), BYTES = INPUTS.filter((i) => i.kind === 'bytes' || i.kind === 'view');
+
+// residues(bad, all, block) → the remainders every wrong length shares, when they explain the wrong lengths exactly
+function residues(bad, all, block) {
+  const set = [...new Set(bad.map((n) => n % block))].sort((a, b) => a - b), wrong = new Set(bad);
+  return all.every((n) => wrong.has(n) === set.includes(n % block)) ? set : null;
+}
+const span = (list) => (list.length === 1 ? String(list[0]) : list[list.length - 1] - list[0] === list.length - 1 ? `${list[0]} to ${list[list.length - 1]}` : list.join(', '));
+
+function causes(bad, algo) {
+  const block = BLOCK[algo], room = block - block / 8 - 1, out = [];
+  const at = (kind) => bad.filter((i) => i.kind === kind).map((i) => i.n), all = INPUTS.filter((i) => i.kind === 'bytes').map((i) => i.n);
+  const text = at('text'), bytes = at('bytes'), lengths = text.length ? text : bytes;
+  if (lengths.length === all.length) return ['wrong at every length: a constant, a rotation or the length field is wrong'];
+  if (lengths.length) {
+    const r = residues(lengths, all, block), from = Math.min(...lengths);
+    if (r && r.length === 1 && r[0] === room) out.push(`wrong whenever the length leaves ${room} after dividing by ${block}: it adds one padding block too many there`);
+    else if (r) out.push(`wrong whenever the length leaves ${span(r)} after dividing by ${block}: the padding is wrong there`);
+    else if (all.every((n) => lengths.includes(n) === (n >= from))) out.push(`wrong at every length from ${from} bytes up`);
+    else out.push(`wrong at ${lengths.length} of ${all.length} lengths, the first of them ${from}`);
+  }
+  const words = bad.filter((i) => i.kind === 'word').map((i) => i.id);
+  const plain = words.some((w) => w === 'two-byte' || w === 'three-byte');
+  if (plain && !text.length) out.push('wrong on text beyond plain English letters: it does not hash the UTF-8 bytes');
+  else if (words.includes('four-byte') && !text.length) out.push('wrong on emoji and every other four-byte character: it encodes each half on its own');
+  if (bad.some((i) => i.kind === 'view') && !bytes.length) out.push('wrong on a window into a larger buffer: it hashes the bytes around it');
+  return out;
+}
+
+function judge(seen, truth) {
+  const none = (why) => ({ status: 'unreached', note: null, algo: null, how: null, takes: null, tested: 0, wrong: [], cause: [], why });
+  if (!seen || typeof seen !== 'object') return none('it gave no answer');
+  if (seen.error || typeof seen.abc !== 'string') return none(String(seen.error || 'it gave no answer'));
+  const algo = Object.keys(ABC).find((a) => ABC[a].startsWith(seen.abc)) || FULL[seen.abc.length];
+  if (!algo || !truth || !truth[algo]) return none('not a hash this page knows');
+  const width = seen.abc.length, bad = [];
+  let tested = 0;
+  for (const [inputs, got] of [[TEXTS, seen.text], [BYTES, seen.bytes]]) if (Array.isArray(got)) inputs.forEach((i, k) => { tested++; if (got[k] !== truth[algo][i.id].slice(0, width)) bad.push(i); });
+  const cause = causes(bad, algo);
+  if (seen.again === false) cause.push('the same input gave two different answers: it keeps state between calls');
+  if (seen.changed === true) cause.push('it changes the bytes it is given');
+  // half of a character pair is not text, and encoders differ on it: it is told, and it fails nobody
+  const note = bad.some((i) => i.id === 'unpaired') && bad.length === 1 ? 'half of a character pair hashes differently here than in the browser' : null;
+  return { status: cause.length ? 'wrong' : 'right', note, algo, how: seen.how, takes: [seen.text && 'text', seen.bytes && 'bytes'].filter(Boolean).join(' and '), tested, wrong: bad.map((i) => i.id), cause, why: null };
+}
+
+// settle(list) → a wrong answer from code that is built on a right hash in the same file is that code doing something of
+// its own (an id from part of its input, say), not a broken hash: it is not accused
+function settle(list) {
+  const right = list.some((v) => v.status === 'right');
+  return list.map((v) => (right && v.status === 'wrong' && !/^_?sha/i.test(v.name) ? { ...v, status: 'unreached', cause: [], wrong: [], why: 'built on a hash that is right, and does something of its own' } : v));
+}
+
+function overall(list) {
+  const got = (Array.isArray(list) ? list : []).map((v) => v && v.status);
+  return got.includes('wrong') ? 'wrong' : got.includes('right') ? 'right' : 'unreached';
+}
+return { ABC, judge, settle, overall };
+})();
+
+// src/controls.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CONTROLS = (() => {
+// controls.mjs — hashes with a known answer. BROKEN: one real-world mistake planted in each. SOUND: correct code in the
+// many shapes people write it. Written before the run: the checker must catch every broken one and clear every sound one.
+const K = '0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2';
+const BASE = `// a comment with a brace { and 0x428a2f98 in it
+const K = new Uint32Array([${K}]);
+const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+function sha256(input) {
+  const m = typeof input === 'string' ? new TextEncoder().encode(input) : new Uint8Array(input);
+  const n = m.length, size = ((n + 8) >> 6) + 1;
+  const p = new Uint8Array(size * 64), v = new DataView(p.buffer);
+  p.set(m); p[n] = 0x80;
+  v.setUint32(p.length - 8, Math.floor(n / 0x20000000)); v.setUint32(p.length - 4, n * 8);
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const w = new Uint32Array(64);
+  for (let o = 0; o < p.length; o += 64) {
+    for (let t = 0; t < 16; t++) w[t] = v.getUint32(o + t * 4);
+    for (let t = 16; t < 64; t++) {
+      const x = w[t - 15], y = w[t - 2];
+      w[t] = w[t - 16] + (rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3)) + w[t - 7] + (rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10));
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + w[t]) | 0;
+      const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((q, i) => { H[i] += q; });
+  }
+  return Array.from(H, (q) => q.toString(16).padStart(8, '0')).join('');
+}
+`;
+const swap = (from, to) => { if (!BASE.includes(from)) throw new Error(`controls: nothing to swap for ${from}`); return BASE.replace(from, () => to); };
+const SIZE = '((n + 8) >> 6) + 1', IN = "typeof input === 'string' ? new TextEncoder().encode(input) : new Uint8Array(input)";
+const body = BASE.slice(BASE.indexOf('const K'));
+
+const BROKEN = [
+  { id: 'one block too many at 55', says: 'leaves 55 ', code: swap(SIZE, '((n + 9) >> 6) + 1') },
+  { id: 'no room left for the length', says: 'leaves 56 to 63 ', code: swap(SIZE, '(n >> 6) + 1') },
+  { id: 'one block and no more', says: 'from 56 bytes up', code: swap(SIZE, '1').replace('p.set(m); p[n] = 0x80;', 'p.set(m.subarray(0, 64)); if (n < 64) p[n] = 0x80;') },
+  { id: 'a length kept in one byte', says: 'from 32 bytes up', code: swap('v.setUint32(p.length - 4, n * 8)', 'p[p.length - 1] = n * 8') },
+  { id: 'a length kept in two bytes', says: 'from 65527 bytes up', code: swap('v.setUint32(p.length - 4, n * 8)', 'v.setUint32(p.length - 4, n < 65527 ? n * 8 : (n * 8) & 0xffff)') },
+  { id: 'letters taken as single bytes', says: 'does not hash the UTF-8 bytes', code: swap(IN, "typeof input === 'string' ? Uint8Array.from(input, (c) => c.charCodeAt(0)) : new Uint8Array(input)") },
+  { id: 'the whole buffer, not the window', says: 'window into a larger buffer', code: swap(IN, "typeof input === 'string' ? new TextEncoder().encode(input) : new Uint8Array(input.buffer)") },
+  { id: 'one wrong round constant', says: 'wrong at every length', code: swap('0xbef9a3f7', '0xbef9a3f6') },
+  { id: 'one wrong rotation', says: 'wrong at every length', code: swap('rotr(x, 18)', 'rotr(x, 19)') },
+  { id: 'a start value kept between calls', says: 'two different answers', code: swap('  const H = new', '  H = H || new').replace('const rotr', 'let H = null;\nconst rotr') },
+  { id: 'the input overwritten', says: 'changes the bytes', code: swap('  const n = m.length,', "  if (typeof input !== 'string') input.fill(0);\n  const n = m.length,") },
+];
+
+const SOUND = [
+  { id: 'a plain function', code: BASE },
+  { id: 'an exported module', code: BASE.replace('function sha256', 'export function sha256') + 'export default { sha256 };\n' },
+  { id: 'inside a function that runs at once', code: `const sha256 = (() => {\n${body}\nreturn sha256;\n})();` },
+  { id: 'a method on an object', code: `${body}\nconst Hash = { sha256: (s) => sha256(s), other: 1 };` },
+  { id: 'a class with update and digest', code: `${body.replace('function sha256', 'function core')}\nclass Sha256 { constructor() { this.p = []; } update(x) { this.p.push(x); return this; } digest() { return core(this.p[0]); } }` },
+  { id: 'an async function', code: BASE.replace('function sha256', 'async function sha256') },
+  { id: 'bytes out, not letters', code: BASE.replace(/return Array\.from\(H.*\n/, 'const o = new DataView(new ArrayBuffer(32)); H.forEach((q, i) => o.setUint32(i * 4, q)); return new Uint8Array(o.buffer);\n') },
+  { id: 'words out, not letters', code: BASE.replace(/return Array\.from\(H.*\n/, 'return H;\n') },
+  { id: 'a shortened digest', code: BASE.replace(".join('');", ".join('').slice(0, 16);") },
+  { id: 'in a web page', code: `<!doctype html><script type="application/json">{"0x428a2f98":1}<\/script><script>\n${BASE}<\/script>` },
+  { id: 'decimal constants', code: BASE.replace(/\[0x428a2f98[^\]]*\]/, (s) => `[${s.slice(1, -1).split(',').map(Number).join(',')}]`) },
+  { id: 'start values spread from a list', code: BASE.replace(/const H = new Uint32Array\((\[[^\]]*\])\);/, 'const H = new Uint32Array([...H0]);').replace('const rotr', 'const H0 = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];\nconst rotr') },
+  { id: 'the digest inside an answer', code: BASE.replace(/return (Array\.from\(H.*);\n/, 'return { ok: true, hash: $1 };\n') },
+  { id: 'a name reused in another scope', code: `${BASE}\nfunction other() { const K = [1]; const rotr = () => 0; return K[rotr()]; }` },
+];
+return { BROKEN, SOUND };
+})();
+
+// src/run.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const RUN = (() => {
+// run.mjs — the whole check on one file, given a sandbox and the platform's crypto. The page and the command line both
+// call this, so they give the same verdict.
+//   truths(subtle)                    → the platform's own digest of every input, per hash
+//   check(text, truth, sandbox)       → { status, tables, reached, untried, hashes: [verdict + name + line + table] }
+//        status: 'right' (every hash in it) · 'wrong' (any) · 'partly' (right, but one was not reached) · 'unreached' · 'none'
+//        sandbox(source, name, texts, bytes, known) → observe()'s answer, run somewhere that can be stopped
+const { scripts, slices } = SLICE;
+const { INPUTS, build } = PROBE;
+const { ABC, judge, settle, overall } = JUDGE;
+
+const isText = (i) => i.kind === 'text' || i.kind === 'word';
+async function truths(subtle) {
+  const enc = new TextEncoder(), out = {};
+  for (const algo of Object.keys(ABC)) {
+    out[algo] = {};
+    for (const i of INPUTS) { const v = build(i); out[algo][i.id] = [...new Uint8Array(await subtle.digest(algo, isText(i) ? enc.encode(v) : v))].map((b) => b.toString(16).padStart(2, '0')).join(''); }
+  }
+  return out;
+}
+
+// how many pieces of code in one script are tried, smallest first
+const MOST = 40;
+
+async function check(text, truth, sandbox) {
+  const hashes = [];
+  let tables = 0, untried = 0, reached = 0;
+  for (const js of scripts(text)) {
+    const s = slices(js);
+    tables += s.tables;
+    untried += Math.max(0, s.found.length - MOST);
+    const here = [];
+    for (const f of s.found.slice(0, MOST)) {
+      const seen = await sandbox(f.code, f.name, INPUTS.filter(isText).map(build), INPUTS.filter((i) => !isText(i)).map(build), ABC);
+      here.push({ name: f.name, line: f.line, table: f.table, ...judge(seen, truth) });
+    }
+    const ruled = settle(here);
+    reached += new Set(ruled.filter((h) => h.status !== 'unreached').map((h) => h.table)).size;
+    hashes.push(...ruled);
+  }
+  // right means every hash in the file is right: with one of them never reached, the file is only partly known
+  const all = overall(hashes), status = !tables ? 'none' : all === 'right' && reached < tables ? 'partly' : all;
+  return { status, tables, reached, untried, hashes };
+}
+return { truths, MOST, check };
+})();
+
+// src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CLAIMS = (() => {
+// claims.mjs — this build's claims, each a verdict worked out from the recorded run and nothing else. A claim with
+// no run behind it is PENDING (pass: null): never passed, never failed, by default. The seal freezes this file.
+//
+//   CLAIMS                the claims, each with its bar in words and the test that rules on a run
+//   verdicts(run)         → [{ id, name, bar, pass, result }]
+//   receipts(run)         → the page's receipts: [{ was, now, label }], or [] while nothing is measured
+// A run: { planned, files: [{ copies, status, tables, reached, cause }], broken: [{ id, caught }], sound: [{ id, cleared }] }
+// Pure and total.
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const count = (list, f) => list.filter(f).length;
+const is = (...s) => (f) => s.includes(get(f, 'status'));
+const files = (run) => run.files.filter((f) => get(f, 'status') !== 'none');
+const share = (a, b) => (b ? a / b : 0);
+
+const REACH = 0.9;
+const CLAIMS = [
+  { id: 'C1', name: 'Nothing was skipped', bar: 'every distinct file on the list has a verdict in the run',
+    test: (run) => { const n = count(run.files, is('right', 'wrong', 'partly', 'unreached', 'none')); return { pass: n === run.planned, result: `${n} of ${run.planned} files have a verdict` }; } },
+  { id: 'C2', name: 'It catches what is broken', bar: 'every planted mistake is caught, with its cause named',
+    test: (run) => { const n = count(run.broken, (c) => get(c, 'caught') === true); return { pass: run.broken.length > 0 && n === run.broken.length, result: `${n} of ${run.broken.length} planted mistakes caught and named` }; } },
+  { id: 'C3', name: 'It accuses nobody falsely', bar: 'every correct hash, in every shape people write one, is cleared',
+    test: (run) => { const n = count(run.sound, (c) => get(c, 'cleared') === true); return { pass: run.sound.length > 0 && n === run.sound.length, result: `${n} of ${run.sound.length} correct hashes cleared` }; } },
+  { id: 'C4', name: 'It reaches real code', bar: `the hash was cut out and run alone in at least ${REACH * 100}% of the real files that hold one`,
+    test: (run) => { const all = files(run), n = count(all, is('right', 'wrong')); return { pass: share(n, all.length) >= REACH, result: `${n} of ${all.length} real files fully reached` }; } },
+  { id: 'C5', name: 'Our own hashes are all right', bar: 'no hand-written hash in our own code is wrong at any tested input',
+    test: (run) => { const n = count(files(run), is('wrong')); return { pass: n === 0, result: n === 0 ? 'none of our own files is wrong' : `${n} of our own files ${n === 1 ? 'is' : 'are'} wrong` }; } },
+];
+
+const whole = (run) => ['files', 'broken', 'sound'].every((k) => Array.isArray(get(run, k))) && Number.isInteger(run.planned) && run.planned > 0;
+
+function verdicts(run) {
+  return CLAIMS.map((c) => {
+    const r = whole(run) ? c.test(run) : { pass: null, result: 'the run has not been made' };
+    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass, result: r.result };
+  });
+}
+
+function receipts(run) {
+  if (!whole(run)) return [];
+  const all = files(run), copies = all.reduce((a, f) => a + (Number.isInteger(get(f, 'copies')) ? f.copies : 0), 0);
+  return [
+    { was: String(all.length), now: String(count(all, is('right'))), label: `distinct files of ours with a hand-written hash (${copies} copies), then how many are right on every input` },
+    { was: String(run.broken.length), now: String(count(run.broken, (c) => get(c, 'caught') === true)), label: 'mistakes planted, then caught and named' },
+    { was: String(run.sound.length), now: String(count(run.sound, (c) => get(c, 'cleared') === true)), label: 'correct hashes in different shapes, then cleared' },
+  ];
+}
+return { REACH, CLAIMS, verdicts, receipts };
+})();
+
+// app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
+// Every number it writes is worked out here from data/run.json by src/claims.mjs. With no run, it says "sealing now".
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
+const SEALING = '<span class="tag gd">sealing now</span>';
+const S = { run: null, verdicts: [], crystal: null };
+
+function render() {
+  S.verdicts = CLAIMS.verdicts(S.run);
+  const rc = CLAIMS.receipts(S.run);
+  $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
+  $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
+  const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
+  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
+}
+async function rejudge() {
+  const again = CLAIMS.verdicts(S.run);
+  $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
+  let caught = 0; for (const c of CONTROLS.BROKEN) { const r = await check(c.code); if (r.status === 'wrong' && r.hashes.some((h) => h.cause.some((x) => x.includes(c.says)))) caught++; }
+  $('rejudgeOut').innerHTML += `<br>Run live just now: ${caught} of ${CONTROLS.BROKEN.length} planted mistakes caught and named.`;
+}
+// ---- the tool: your code in, a verdict out ----
+const BODY = `${PROBE.observe.toString()}\nonmessage = (e) => { const d = e.data; observe(d.source, d.name, d.texts, d.bytes, d.known).then((r) => postMessage(r)); };`;
+const sandbox = (source, name, texts, bytes, known) => new Promise((done) => {
+  const url = URL.createObjectURL(new Blob([BODY], { type: 'text/javascript' })), w = new Worker(url);
+  const stop = (r) => { clearTimeout(t); w.terminate(); URL.revokeObjectURL(url); done(r); };
+  const t = setTimeout(() => stop({ error: 'it did not finish in 20 seconds' }), 20000);
+  w.onmessage = (e) => stop(e.data); w.onerror = (e) => { e.preventDefault(); stop({ error: e.message || 'it could not run' }); };
+  w.postMessage({ source, name, texts, bytes, known });
+});
+let truth = null;
+const check = async (text) => { truth = truth || await RUN.truths(crypto.subtle); return RUN.check(text, truth, sandbox); };
+const SAID = { right: ['cy', 'right', 'Right on every input tested.'], wrong: ['rd', 'wrong', ''], partly: ['gd', 'partly', 'What was reached is right. Another hash in this file could not be cut out and run.'], unreached: ['gd', 'not reached', 'There is a hash here, but it could not be cut out and run alone. That is not a pass.'], none: ['gd', 'no hash', 'No hand-written SHA was found here.'] };
+const report = { kind: 'hash-proof/1', rows: [] };
+function draw() {
+  $('results').innerHTML = report.rows.map((r) => { const [c, tag, say] = SAID[r.status], bad = r.hashes.filter((h) => h.status === 'wrong'), ok = r.hashes.filter((h) => h.status === 'right');
+    const lines = bad.length ? bad.map((h) => `${h.name}, line ${h.line}, ${h.algo}: ${h.cause.join('; ')}`) : [say, ...ok.slice(0, 3).map((h) => `${h.name}, line ${h.line}: ${h.algo}, ${h.tested} inputs`)];
+    return `<div class="srow ${r.status === 'wrong' ? 'red' : r.status === 'right' ? '' : 'gold'}"><div class="nm"><b>${esc(r.file)}</b>${lines.map((l) => `<span>${esc(l)}</span>`).join('')}<span class="tag ${c}">${tag}</span></div></div>`; }).join('');
+}
+async function checkAll(list) {
+  report.rows = []; draw();
+  for (const { file, text } of list) {
+    $('out').textContent = `Checking ${file}…`;
+    const id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    report.rows.push({ file, sha256: id, ...(await check(text)) }); draw();
+  }
+  const n = (s) => report.rows.filter((r) => r.status === s).length;
+  $('out').textContent = `${report.rows.length} checked: ${n('right')} right, ${n('wrong')} wrong, ${n('partly') + n('unreached')} not fully reached, ${n('none')} with no hash.`;
+}
+const takeFiles = async (files) => checkAll(await Promise.all([...files].map(async (f) => ({ file: f.name, text: await f.text() }))));
+const takeText = () => { const text = $('code').value; if (!text.trim()) { $('out').textContent = 'Paste some code first, or choose a file.'; return null; } return checkAll([{ file: 'pasted code', text }]); };
+function save() {
+  if (!report.rows.length) { $('out').textContent = 'Check something first, then save the report.'; return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 1)], { type: 'application/json' })); a.download = 'hash-proof-report.json'; a.click();
+}
+const ready = (async () => {
+  const published = await getJSON('data/published.json');
+  S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  render();
+  $('rejudge').addEventListener('click', rejudge);
+  $('check').addEventListener('click', takeText); $('save').addEventListener('click', save);
+  $('broken').addEventListener('click', () => { $('code').value = CONTROLS.BROKEN[0].code; takeText(); });
+  $('files').addEventListener('change', (e) => takeFiles(e.target.files));
+  $('tool').addEventListener('dragover', (e) => { e.preventDefault(); $('tool').className = 'glass over'; });
+  $('tool').addEventListener('drop', (e) => { e.preventDefault(); $('tool').className = 'glass'; if (e.dataTransfer.files.length) takeFiles(e.dataTransfer.files); });
+  S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  HOUSE.reveal(document); HOUSE.light(document);
+})();
+window.__build = { ready, checkAll, report, S, render, rejudge };
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+ "witness": "v0.6",
+ "total": 179,
+ "killed": 179,
+ "clean": true,
+ "files": {
+  "src/slice.mjs": {
+   "total": 64,
+   "killed": 64,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/judge.mjs": {
+   "total": 51,
+   "killed": 51,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/probe.mjs": {
+   "total": 37,
+   "killed": 37,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/run.mjs": {
+   "total": 7,
+   "killed": 7,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 20,
+   "killed": 20,
+   "ignored": 0,
+   "clean": true
+  }
+ }
+}
