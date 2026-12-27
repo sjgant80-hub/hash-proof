@@ -257,11 +257,13 @@ table.cmp{width:100%;border-collapse:collapse;font-size:15px}table.cmp td,table.
       <p><b>On your machine.</b> Clone the repository, then: <code>node bin/hash-proof.mjs your-folder --json report.json</code>. It exits 1 when a hash is wrong.</p>
       <p><b>On GitHub.</b> Add one step to your workflow: <code>uses: sjgant80-hub/hash-proof@main</code>.</p>
       <p><b>Day one:</b> scan everything. <b>Week one:</b> fix what is wrong. <b>After that:</b> the build step keeps it right.</p>
+      <p><b>Speed.</b> Our own 113 files and all 25 controls took under four minutes on one laptop.</p>
       <p><b>Support and ownership.</b> MIT licence. You keep the code and it runs without us. Questions go to the repository's issues page.</p></div></details>
     <details class="honest reveal" id="security"><summary>Security and data protection</summary><div class="in">
       <p><b>Your code stays with you.</b> The page's own rules let it fetch only from the address it came from, and it sends nothing.</p>
       <p><b>The hash code runs.</b> It runs in a worker with no page, no storage of yours and a time limit. The command line runs it on your machine, so point that at code you would run anyway.</p>
-      <p><b>No account, no tracking, no personal data.</b></p></div></details>
+      <p><b>Pasted code lives in this tab only.</b> Close the tab and it is gone. There is no account, no tracking and no personal data.</p>
+      <p><b>Audit.</b> No outside firm has audited it. Every check is open code that you can re-run, and the record of its own tests is public.</p></div></details>
     <details class="honest reveal" id="blueprint"><summary>The blueprint: how it is built</summary><div class="in">
       <p><b>slice</b> reads the code, follows each name to its real declaration and cuts out the hash with only what it needs. <b>probe</b> holds the 589 inputs and works out how your code wants to be called.</p>
       <p><b>judge</b> compares the answers with the platform's own hash and works the cause out from which lengths failed. <b>controls</b> holds 11 broken and 14 sound hashes with known answers.</p>
