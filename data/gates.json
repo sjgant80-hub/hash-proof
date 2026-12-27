@@ -1,7 +1,7 @@
 {
  "witness": "v0.6",
- "total": 179,
- "killed": 179,
+ "total": 182,
+ "killed": 182,
  "clean": true,
  "files": {
   "src/slice.mjs": {
@@ -33,6 +33,19 @@
    "killed": 20,
    "ignored": 0,
    "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
   }
+ },
+ "nothingToMutate": {
+  "src/controls.mjs": "the hashes with a known answer: data, held by test/run.test.mjs, which must see each one ruled as written",
+  "bin/hash-proof.mjs": "reads files, starts the sandbox and prints; held by test/cli.test.mjs. Every verdict it prints comes from the gated files",
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/light/**": "LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/light.test.mjs) and its store shim, byte for byte; the shim is mutation-gated in house-standard, the codec in konomi-tongue"
  }
 }

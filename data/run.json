@@ -1,0 +1,1134 @@
+{
+ "kind": "hash-proof-run/1",
+ "seal": "74797acc1db0a8bffc2ba782e26bb045ad53aa8f766174b952bc92f0cfc8385e",
+ "node": "v25.7.0",
+ "inputs": 589,
+ "planned": 113,
+ "broken": [
+  {
+   "id": "one block too many at 55",
+   "caught": true
+  },
+  {
+   "id": "no room left for the length",
+   "caught": true
+  },
+  {
+   "id": "one block and no more",
+   "caught": true
+  },
+  {
+   "id": "a length kept in one byte",
+   "caught": true
+  },
+  {
+   "id": "a length kept in two bytes",
+   "caught": true
+  },
+  {
+   "id": "letters taken as single bytes",
+   "caught": true
+  },
+  {
+   "id": "the whole buffer, not the window",
+   "caught": true
+  },
+  {
+   "id": "one wrong round constant",
+   "caught": true
+  },
+  {
+   "id": "one wrong rotation",
+   "caught": true
+  },
+  {
+   "id": "a start value kept between calls",
+   "caught": true
+  },
+  {
+   "id": "the input overwritten",
+   "caught": true
+  }
+ ],
+ "sound": [
+  {
+   "id": "a plain function",
+   "cleared": true
+  },
+  {
+   "id": "an exported module",
+   "cleared": true
+  },
+  {
+   "id": "inside a function that runs at once",
+   "cleared": true
+  },
+  {
+   "id": "a method on an object",
+   "cleared": true
+  },
+  {
+   "id": "a class with update and digest",
+   "cleared": true
+  },
+  {
+   "id": "an async function",
+   "cleared": true
+  },
+  {
+   "id": "bytes out, not letters",
+   "cleared": true
+  },
+  {
+   "id": "words out, not letters",
+   "cleared": true
+  },
+  {
+   "id": "a shortened digest",
+   "cleared": true
+  },
+  {
+   "id": "in a web page",
+   "cleared": true
+  },
+  {
+   "id": "decimal constants",
+   "cleared": true
+  },
+  {
+   "id": "start values spread from a list",
+   "cleared": true
+  },
+  {
+   "id": "the digest inside an answer",
+   "cleared": true
+  },
+  {
+   "id": "a name reused in another scope",
+   "cleared": true
+  }
+ ],
+ "files": [
+  {
+   "sha256": "00193ed976d07d01a770c75b5acfaef930477ebbca0a1f4ab122f9897463e54a",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 57,
+   "cause": []
+  },
+  {
+   "sha256": "00e6019673b97d2728aa4e83b01450c6a28551da05d2038af13d8cab41107c7c",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "0101f2030b897f95a175b898034735ebb9f0c4275cc87df2910cb278d5bfa501",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "02ed6b4d549b990014ff646cf0f88744de4b940c7bd26fc31aefec256c67ff60",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "07bc007e05bb6add2ed6cafb46f90e4a1b49c37892d6b2dd5124414f3a36994e",
+   "copies": 5,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "08de92288691bd397227874df991da6adbdce75fda4cc9d470258c12f6524909",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "0d27c0dea2c1598c1cc66c7b644ef4c8fb2a1adfb0a60d98b475dbd99c80be89",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "0edeab82e5f9a8e4d1edbc432a60344c237a7279373f44d8e0414f42011248e1",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "104ec5d5de9149c4c9c07d113f1863758598266b4c6c57dcd024d1c44d49927f",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "10a25988de9749d5d9f5ad84e3e2d63a3f434c21cf5268da8620538a6f13c6b6",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "11cd5e4cb4396989a392b95918a401ecdc797805ebdb0c079dca0a79bd0530ad",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "1330724b894b69193ad074ff249ce7eee117f3dba4b15367193ac12d7defde4e",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "1454d1aaadea673fc55e4e6771562c85007c690019292933d078d4744abf5471",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "14a021c92ef5cf97cb8096bed5230e96c4f58cfe7877e2ad9b50f3d4f1cc23e9",
+   "copies": 10,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "164bc921495b171ca7b821f816775cf6fce405b30cb04084ecdcaacc8f65f54f",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "17a9c7c09c0473d83ae51d2d8064219c0d5c70e3240f62abdb1e7a2afc3ba1af",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "1b22fc420c2ee0b7db6817b08d5ad4a79d3d22c15f64ce2e5a0d20a067562622",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "1b98190d8f8b44fa3f8a23bedf8d1e5d557b6bc21652254556cdca444cfbcc88",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 6,
+   "cause": []
+  },
+  {
+   "sha256": "1c8d2322d4d507462745bb72b000cbb239fa9d928d321f3923150958290a82f2",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "1ce7b82830967a35fe5b3382f47aade145cf1c2f59be77c720dd2a2e8e2d1e12",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "1dc56e755587070f80c85506ec924f8f40a72ffb42f49dcde1d01aed8c6a8a19",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "229de8aacd8ed14f02ab29aaf2a9a14c9c57858d0b37ab66b469ce7104a71034",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "251c3aa0a5f8f5b7e2de984b165f2ea2f230aca24a0688893db8eb481fce0c1b",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "28fff73ade3107c2076ce04b4fea96120b4907551b58e07ddc8c0fa284ae6277",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "2ee3a1cafb7ff27da781142a035b53168ece5e625930b48e83d183365489c488",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "2f0c534930344a473d8c43160a497078e611fcbe5c69aceb3ad62612d8564499",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "2f2e7a9172c3aa7ed7b2582a72906ffbf67da37cd04b1aea369a47b3398c0a11",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "2f6eb768d352d413a3a0de3412e2f6cc36d824f16027c3b24cb47f55d9ced09b",
+   "copies": 1,
+   "status": "wrong",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": [
+    "wrong on emoji and every other four-byte character: it encodes each half on its own"
+   ]
+  },
+  {
+   "sha256": "30b25199f11d51ac9052ee5f94ac33af8bad9465333141218c99f8ae24aa305b",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "314c29fb79d1a197d6fca99f3f81d0a2df05b118e3d7f01b45bce764dacbd156",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "3187d2ca1d8d5af66d83efad9b387cf9e7070dbf1a2c397662a0c001fa9face0",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "3612fe6a2bc76b8ce16d26c5de817104609cf5c9f2f3e2f2b94a29e34691a3cb",
+   "copies": 1,
+   "status": "right",
+   "tables": 2,
+   "reached": 2,
+   "untried": 234,
+   "cause": []
+  },
+  {
+   "sha256": "367adf658796677aa4a1622953c05c218136f23b8027df6bc04abe0455a59522",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "3f2982c7a02b64417dd77d7a7c3706bbff0970f54346544e56160ffff268da74",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "404e5b287c58bf2ce83310b3c2701abd71ae182db0adf486291930759431da4a",
+   "copies": 4,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "44b2a85bd5a22f4746a2c2fe4d3f826025bb43d5c6bff1cd11de35fc52fe90f2",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "47b58b48faf87569498990c5411e19301ecd0dd5797b8de807d46efdef2abecc",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "47f42fe53955cbe6bc56da20808e399bce9ebe28c0d10e810c652f33330e60f3",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "47f4d76722894a9c27e56f2a426db635189fe0ea8efc283ef802a2af283b0e94",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "4c2da60bc6209d13b509827a67178eb05b91323708378ef29cd56a8f9529f5e1",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "4daf55b4ddd08315bd99c5c6d6b6dda058089e82190d2a57164282c186bb9d24",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "4dec774957fe558e09fa2274a5e950e97a4dd6d13297dbbd33f5ad02b55365c5",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "54d0828a6d11287efb075ba2dfa5d60dde002dadf172953a35cd838a9d1cd463",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "5513d55b7aeeff763549b502f458db07e9218548c5e37032d64005473dc1af46",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "5a641bb9e3ea517be5ea7b7e553e155b3f5539cfb6955b7b4799e0a35d7ad27b",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "5d719a133d0c0952988858426769662e4c60a9075c79b24997c2a2d25557156c",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "6162b438d435034d11a1dce296e4dacf7625d3564d29cb43706cffc1c5321a54",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "6541ae53940a9050b8d246f787c656ff919295272a0edd83519a3b5e03a42a61",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "682b8b52d0d2cacbaf68afc25b5f5d4784188d7c380c9b7511555a009c44ae2f",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 14,
+   "cause": []
+  },
+  {
+   "sha256": "69172f10209eb39ef9755e16111192b2420fdc379c36435e4c23e3c2deaaafeb",
+   "copies": 4,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "76745fa005ec60ecaa9db972276eb15aceaa4fd1e32301c096bbe1fab7501503",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "76dbb5b4aaa9c3a41e81e9c47f31d00108248f94411f2a10ec8fef8c940196d4",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "7713e7242dc0a6a3f1af3b8257ee90fb90b29eb69430c36d2dc7c3ea123b28f8",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "80c5f6bd8deeabdad0580a4332e4e2009b50a2b72e94748e36914db64b1c7149",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "81670a366d0641e9fbe57e48b4f1fca157458e138cb0b0b4ff20fd515080f008",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "81fd2641998b202a3ab04c205f046c54d3f8d99dadce15c86cd75b0e3c6c5ea3",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "84994fedbd14e55cb0b51a2c3f785ad987ae7eed20a19f247dff00641793afc9",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "884fa607c099c67e53ef791e7705cdd819bebc1ae7fabcdaf0a3f36aabdc4fdc",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "88712ec4d0631c8579e3ba744f4c34bf16cd0eb44756927869a9a4aaea8e311e",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "897e5973a85a02c1270950fc4c619c784e965a2280c554103c8d0bbd94c771cf",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "8a4f1027dda6b6f6f45b2b2c7215d7c233242d96bd2f4a9e01408d5006c518c6",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "8b3db3c9334a7abf5617d5a6a20bf49c1666f3ca08eba03ffabcf8975dec0b5e",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "8ce7eef957612aa5aab063175f1da630f28b05bb79233024d09130b436f7932e",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "8ebd4260e8b79fbdf9824ecbe6d6cde621cc003f1d358255101c01bb26763233",
+   "copies": 26,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "8faf4bb08e609156664dd1061e18ef20f9d57ce619725bd925ec284735843620",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "900e540f84158e75afc2feb707a1201f79ca9192d25e83bc77e5e665b597d133",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "91c7bda0660e3218edb0a8735c1b09e9ffdf5a6af1083bf5edceef1bd98ecc84",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "94b72df96c1d5af023b9325d45bb29a2bce44d8f1aa854b945ed5b4e1ea48917",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "9574a355b9787c69ae0b9442f82797ac3b42f366cf6874eae27eb2b171e455a9",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "9895245a7cef8ae0def7fdaed0e70c524f4b0dbbbc0269663c20af47bb283b88",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "98cf1daf0669fa48cb01a6e7ae22a1fc5db56b1f30bdbff9fcfd6d6f79d06514",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "9ad4b708e467bc950a8342139a2e9a343fb8cb3216d728d12512872dbdfcc5fd",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "9c34cebbcd98d15833b042f57b5cff527d876e516e5963e01000e46faa4d3571",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "9c62de3e574aca732b1d9450cecc393216dd100c7f07b60aaf6b051714d8fdb0",
+   "copies": 1,
+   "status": "none",
+   "tables": 0,
+   "reached": 0,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "9d1c631b645a674b79d5db827b8560d7766172719e6bfd34487c3f2b9e24a288",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "a12607fcb20b966c5b6b8d212a67f4902d80fb305ddf430ef2557a75be59290b",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "a1f5b5a335ad40740fcc3a67f86cd1615a2fdb049e4f3005194cb185c8027932",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "a37a2f06fcaa15c52d28e89604a585060664335cf8524a2abd3460bdac7c7d98",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "a710b6cc783d685d078f4e82e4fdc7ec143ac4b9433be848cd4787cfefb4115c",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 14,
+   "cause": []
+  },
+  {
+   "sha256": "a90d4f67313b852fe9f7dc5cabd90790d2dcde545205bdb63b64a9b0550287dc",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "b999ccec8ccfb806f90cc231e23067ec42f41d13fb6cacd2e232f13852efa7e0",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "bafd642719a4dd6e17b8442c3273b05d27a7ab689ca6cb4cc59a011f1c04f9be",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "be33a951e9dbbace6ad166d9ff014191bd7d795798f916d7f7e7d5f5dc42b516",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "c98aeb43efd4f7c879ce2e94be3befacbbfe902a8ffd03825584ecd3e1ae5d8f",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "cc5d2942862fdc0420d97e9d203bc5353f127694975de4fe48a5720333340e97",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "cdd0f73102af42d44f4410fb5105bcf2a9df4f573620c54d483010f33ba02676",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1",
+   "copies": 83,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "d1e4e7c3eea5c21f1d6451162be8f8f4fdeea93626cb4f025b5871af89e64f89",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "d2c7740262ab51eee7dd302d0feebfec651c331d4ff98292cccdc8a3799d1c05",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 42,
+   "cause": []
+  },
+  {
+   "sha256": "d313b976af5f640a4e74fa7619c4d3d6ce80d51d27821655ec15bbaa4b6ca00b",
+   "copies": 1,
+   "status": "wrong",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": [
+    "wrong whenever the length leaves 55 after dividing by 64: it adds one padding block too many there"
+   ]
+  },
+  {
+   "sha256": "d49152826095e6274cf854f22e07b26089bc57ebfc9dbc5c365291295fe1acfc",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "d588ba3e41c1bafe92f9222cf96584d35041f494fe3cc7b21e5604ecb51bc0f9",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "d749189564b2c2f3b3458fe43a500f4f917a881a81c8a0e1d6dee9c34cb0f543",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 3,
+   "cause": []
+  },
+  {
+   "sha256": "d811a2fa207f2e6f59209c23bde8b8bb23d7305573b64b67e98d8819fc9e4252",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "d86f4817b09c406e16adf61f7a4c7c93f0b550d5b1da158eb07cff9c7795d89b",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 10,
+   "cause": []
+  },
+  {
+   "sha256": "d881d878bed5f07cde725cda6c1ec84744d79fc734b5925be81121866d6e0666",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "dace5fb6ac77be55fcb30e9be8c0a44a5b2079db081bfc9c8c8c8b6ea9021898",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "dce4d13a090e05d1adcbc617b5a4be7ade02d2ed2985ac92c77d5bef4af557c1",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "e16e17d7b7d7edc1c837ba1d6c5da13cd967c6af06b598779fb011322515f1ff",
+   "copies": 2,
+   "status": "unreached",
+   "tables": 5,
+   "reached": 0,
+   "untried": 1473,
+   "cause": []
+  },
+  {
+   "sha256": "e34b217d3327c9836dda4ef0773b735d0b3d3fc754253fcaccbf0a5a5d8e02bc",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "e3f936a42d5c0b00d8464405b7fe14c60e467b7fd28c2c318d5885533fa99877",
+   "copies": 1,
+   "status": "none",
+   "tables": 0,
+   "reached": 0,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "e5aebb7ae30e39d87bbd43ef34d90ac02802f6c7eeb0fd414f3714a3bb94b4aa",
+   "copies": 7,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "e651cf64987f4ba14aac2b867e2ab6429b8ca45b33a4f5e2933af4c62901c282",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "e7ef59555307a49f5164268df0e1fd16b303073a98bcef334d97b30ccfac2247",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "e7fc2544597006b3f525295e30b6ea98214b2c510f58ca77e275e6e95d98e3fb",
+   "copies": 2,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "e8c7e106e05eb925a57338594a1e7bb6d37e0844cb59dfc4a765c8504b1f3438",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "eb5982577f88f20735b07616e2e1602f674927ab442e7d336ae1c57e50f0f7f4",
+   "copies": 1,
+   "status": "right",
+   "tables": 2,
+   "reached": 2,
+   "untried": 128,
+   "cause": []
+  },
+  {
+   "sha256": "ec6f9dbb9925970ebae278c4a2341c01db0685ade0b04682518886d0f5fe193d",
+   "copies": 1,
+   "status": "none",
+   "tables": 0,
+   "reached": 0,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "eda380eb11d5c79f6442d312d4682cfddaed531237be28af78c1d22a4b5f0ba5",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "f5489f441204e14b31f4d2386b94bc07685f54917e8af401fbb19c3e491655f9",
+   "copies": 4,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "f68e6155cba44c09007e079a6a556a6bf73b9dcfbe4cf2827a31bc85a94daf6e",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "fa2993bf1a4876a41a09fba7751df432aa59835e355b02c9c42df4b28f07e3da",
+   "copies": 3,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  },
+  {
+   "sha256": "fb5ec786e4868a8d0fe2d2ef0e2e91e882da32ecd2d8c64c747617255918b785",
+   "copies": 1,
+   "status": "right",
+   "tables": 1,
+   "reached": 1,
+   "untried": 0,
+   "cause": []
+  }
+ ]
+}
